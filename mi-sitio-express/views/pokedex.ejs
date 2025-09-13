@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="container">
+  <h3 class="center-align">Pokédex</h3>
+  <a href="/pokedex/new" class="waves-effect waves-light btn">Agregar Pokémon</a>
+
+  <% if (pokedex.length === 0) { %>
+    <p>No hay entradas. Agrega una usando el botón.</p>
+  <% } else { %>
+    <table class="striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Tipo</th>
+          <th>Altura</th>
+          <th>Peso</th>
+          <th>Descripción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% pokedex.forEach(p => { %>
+          <tr>
+            <td><%= p.id %></td>
+            <td><%= p.nombre %></td>
+            <td><%= p.tipo %></td>
+            <td><%= p.altura %></td>
+            <td><%= p.peso %></td>
+            <td><%= p.descripcion %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>
